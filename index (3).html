@@ -1,0 +1,1933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechBridge IT Solutions – Kampala, Uganda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --blue-deep:   #1A3C6E;
+      --blue-mid:    #1E4D91;
+      --blue-light:  #2563EB;
+      --blue-pale:   #EBF2FF;
+      --orange:      #F97316;
+      --orange-dark: #EA6C0A;
+      --orange-pale: #FFF4ED;
+      --white:       #FFFFFF;
+      --gray-50:     #F8FAFC;
+      --gray-100:    #F1F5F9;
+      --gray-200:    #E2E8F0;
+      --gray-400:    #94A3B8;
+      --gray-600:    #475569;
+      --gray-800:    #1E293B;
+      --text-body:   #334155;
+
+      --font-head: 'Poppins', sans-serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      --radius-sm:  6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-xl: 32px;
+
+      --shadow-sm:  0 1px 3px rgba(0,0,0,.08), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:  0 4px 16px rgba(26,60,110,.12);
+      --shadow-lg:  0 12px 40px rgba(26,60,110,.18);
+      --shadow-xl:  0 24px 64px rgba(26,60,110,.22);
+
+      --nav-h: 72px;
+      --transition: .3s cubic-bezier(.4,0,.2,1);
+    }
+
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; font-size:16px; }
+    body {
+      font-family: var(--font-body);
+      color: var(--text-body);
+      background: var(--white);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    img { max-width:100%; display:block; }
+    a { text-decoration:none; color:inherit; }
+    ul { list-style:none; }
+
+    /* ===== UTILITY ===== */
+    .container { max-width:1160px; margin-inline:auto; padding-inline:24px; }
+    .section-label {
+      display:inline-block;
+      font-family: var(--font-head);
+      font-size:.75rem;
+      font-weight:600;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color: var(--orange);
+      background: var(--orange-pale);
+      padding:5px 14px;
+      border-radius:99px;
+      margin-bottom:16px;
+    }
+    .section-title {
+      font-family: var(--font-head);
+      font-size:clamp(1.75rem, 4vw, 2.5rem);
+      font-weight:700;
+      color: var(--blue-deep);
+      line-height:1.2;
+      margin-bottom:16px;
+    }
+    .section-title span { color: var(--orange); }
+    .section-subtitle {
+      font-size:1.05rem;
+      color: var(--gray-600);
+      max-width:580px;
+      line-height:1.7;
+    }
+    .btn {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family: var(--font-head);
+      font-size:.9rem; font-weight:600;
+      padding:13px 28px;
+      border-radius: var(--radius-md);
+      border:2px solid transparent;
+      cursor:pointer; transition: var(--transition);
+      white-space:nowrap;
+    }
+    .btn-primary {
+      background: var(--orange);
+      color: var(--white);
+      border-color: var(--orange);
+      box-shadow: 0 4px 16px rgba(249,115,22,.35);
+    }
+    .btn-primary:hover {
+      background: var(--orange-dark);
+      border-color: var(--orange-dark);
+      transform:translateY(-2px);
+      box-shadow: 0 8px 24px rgba(249,115,22,.45);
+    }
+    .btn-outline {
+      background:transparent;
+      color: var(--white);
+      border-color:rgba(255,255,255,.5);
+    }
+    .btn-outline:hover {
+      background:rgba(255,255,255,.12);
+      border-color: var(--white);
+      transform:translateY(-2px);
+    }
+    .btn-outline-blue {
+      background:transparent;
+      color: var(--blue-deep);
+      border-color: var(--blue-deep);
+    }
+    .btn-outline-blue:hover {
+      background: var(--blue-deep);
+      color: var(--white);
+      transform:translateY(-2px);
+    }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position:fixed; top:0; left:0; right:0; z-index:1000;
+      height: var(--nav-h);
+      background:transparent;
+      transition: background var(--transition), box-shadow var(--transition);
+    }
+    #navbar.scrolled {
+      background: var(--blue-deep);
+      box-shadow: 0 2px 24px rgba(0,0,0,.25);
+    }
+    .nav-inner {
+      max-width:1160px; margin-inline:auto; padding-inline:24px;
+      height:100%; display:flex; align-items:center; justify-content:space-between;
+    }
+    .nav-logo {
+      display:flex; align-items:center; gap:10px;
+      font-family: var(--font-head);
+      font-size:1.2rem; font-weight:700;
+      color: var(--white);
+    }
+    .nav-logo-icon {
+      width:36px; height:36px;
+      background: var(--orange);
+      border-radius:8px;
+      display:grid; place-items:center;
+      font-size:1rem;
+    }
+    .nav-links {
+      display:flex; align-items:center; gap:8px;
+    }
+    .nav-links a {
+      font-family: var(--font-head);
+      font-size:.85rem; font-weight:500;
+      color:rgba(255,255,255,.85);
+      padding:8px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .nav-links a:hover { color:var(--white); background:rgba(255,255,255,.1); }
+    .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      border-radius: var(--radius-sm);
+      padding:8px 18px !important;
+    }
+    .nav-cta:hover { background: var(--orange-dark) !important; }
+
+    /* Hamburger */
+    .hamburger {
+      display:none; flex-direction:column; gap:5px; cursor:pointer;
+      background:none; border:none; padding:8px;
+    }
+    .hamburger span {
+      display:block; width:24px; height:2px;
+      background: var(--white);
+      border-radius:2px; transition: var(--transition);
+    }
+    .hamburger.open span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity:0; }
+    .hamburger.open span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display:none; flex-direction:column; gap:4px;
+      padding:16px 24px 24px;
+      background: var(--blue-deep);
+    }
+    .mobile-menu.open { display:flex; }
+    .mobile-menu a {
+      font-family: var(--font-head);
+      font-size:.95rem; font-weight:500;
+      color:rgba(255,255,255,.85);
+      padding:10px 14px;
+      border-radius: var(--radius-sm);
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { color:var(--white); background:rgba(255,255,255,.1); }
+    .mobile-menu .nav-cta {
+      background: var(--orange);
+      color: var(--white) !important;
+      text-align:center; margin-top:8px;
+    }
+
+    /* ===== HERO ===== */
+    #hero {
+      position:relative; overflow:hidden;
+      min-height:100vh;
+      background: var(--blue-deep);
+      display:flex; align-items:center;
+      padding-top: var(--nav-h);
+    }
+    /* Geometric background pattern */
+    #hero::before {
+      content:'';
+      position:absolute; inset:0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(37,99,235,.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(249,115,22,.15) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .hero-grid-lines {
+      position:absolute; inset:0; overflow:hidden; pointer-events:none;
+      opacity:.07;
+    }
+    .hero-grid-lines::after {
+      content:'';
+      position:absolute; inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px);
+      background-size:60px 60px;
+    }
+    /* Floating shapes */
+    .hero-shape {
+      position:absolute; border-radius:50%; pointer-events:none;
+    }
+    .hero-shape-1 {
+      width:400px; height:400px;
+      top:-100px; right:-80px;
+      background:rgba(37,99,235,.2);
+      border-radius:40% 60% 70% 30% / 40% 50% 60% 50%;
+      animation: morphFloat 8s ease-in-out infinite;
+    }
+    .hero-shape-2 {
+      width:200px; height:200px;
+      bottom:80px; right:200px;
+      background:rgba(249,115,22,.15);
+      animation: morphFloat 10s ease-in-out infinite reverse;
+    }
+    .hero-shape-3 {
+      width:120px; height:120px;
+      top:180px; right:350px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      animation: floatY 6s ease-in-out infinite;
+    }
+    @keyframes morphFloat {
+      0%,100% { border-radius:40% 60% 70% 30% / 40% 50% 60% 50%; transform:translateY(0); }
+      50% { border-radius:60% 40% 30% 70% / 60% 30% 70% 40%; transform:translateY(-20px); }
+    }
+    @keyframes floatY {
+      0%,100% { transform:translateY(0) rotate(0deg); }
+      50% { transform:translateY(-15px) rotate(5deg); }
+    }
+
+    .hero-inner {
+      position:relative; z-index:2;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:60px; align-items:center;
+      padding:80px 0;
+    }
+    .hero-badge {
+      display:inline-flex; align-items:center; gap:8px;
+      font-family: var(--font-head);
+      font-size:.78rem; font-weight:600;
+      letter-spacing:.08em; text-transform:uppercase;
+      color: var(--orange);
+      background:rgba(249,115,22,.15);
+      border:1px solid rgba(249,115,22,.3);
+      padding:6px 16px;
+      border-radius:99px;
+      margin-bottom:24px;
+    }
+    .hero-badge i { font-size:.7rem; }
+    .hero-title {
+      font-family: var(--font-head);
+      font-size:clamp(2rem, 5vw, 3.2rem);
+      font-weight:800;
+      color: var(--white);
+      line-height:1.15;
+      margin-bottom:24px;
+    }
+    .hero-title .accent { color: var(--orange); }
+    .hero-subtitle {
+      font-size:1.05rem;
+      color:rgba(255,255,255,.75);
+      line-height:1.75;
+      margin-bottom:36px;
+      max-width:480px;
+    }
+    .hero-btns {
+      display:flex; flex-wrap:wrap; gap:14px;
+      margin-bottom:48px;
+    }
+    .hero-stats {
+      display:flex; flex-wrap:wrap; gap:28px;
+      border-top:1px solid rgba(255,255,255,.1);
+      padding-top:32px;
+    }
+    .hero-stat-item { display:flex; flex-direction:column; gap:2px; }
+    .hero-stat-num {
+      font-family: var(--font-head);
+      font-size:1.5rem; font-weight:700;
+      color: var(--white);
+    }
+    .hero-stat-num span { color: var(--orange); }
+    .hero-stat-label {
+      font-size:.78rem; color:rgba(255,255,255,.6);
+      font-weight:500; letter-spacing:.03em;
+    }
+
+    /* Hero visual card */
+    .hero-visual {
+      position:relative; display:flex; justify-content:center;
+    }
+    .hero-card {
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-xl);
+      padding:32px;
+      backdrop-filter:blur(10px);
+      width:100%;
+      max-width:420px;
+      animation: floatY 7s ease-in-out infinite;
+    }
+    .hero-card-header {
+      display:flex; align-items:center; gap:12px;
+      margin-bottom:28px;
+    }
+    .hero-card-icon {
+      width:44px; height:44px; border-radius:10px;
+      background: var(--orange);
+      display:grid; place-items:center;
+      font-size:1.1rem; color:white;
+    }
+    .hero-card-title {
+      font-family: var(--font-head);
+      font-size:.95rem; font-weight:600; color:white;
+    }
+    .hero-card-sub { font-size:.78rem; color:rgba(255,255,255,.5); }
+    .service-pill-list { display:flex; flex-direction:column; gap:12px; }
+    .service-pill {
+      display:flex; align-items:center; gap:12px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius: var(--radius-md);
+      padding:12px 16px;
+    }
+    .pill-icon {
+      width:32px; height:32px; border-radius:8px;
+      display:grid; place-items:center;
+      font-size:.85rem; color:white; flex-shrink:0;
+    }
+    .pill-text { font-size:.82rem; color:rgba(255,255,255,.8); font-weight:500; }
+    .pill-check {
+      margin-left:auto;
+      width:20px; height:20px; border-radius:50%;
+      background: rgba(34,197,94,.2);
+      display:grid; place-items:center;
+      font-size:.65rem; color:#4ade80;
+    }
+    .hero-tag {
+      position:absolute; top:20px; right:-20px;
+      background: var(--orange);
+      color:white;
+      font-family: var(--font-head);
+      font-size:.75rem; font-weight:700;
+      padding:8px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 16px rgba(249,115,22,.4);
+    }
+    .hero-tag-2 {
+      position:absolute; bottom:30px; left:-20px;
+      background: var(--white);
+      color: var(--blue-deep);
+      font-family: var(--font-head);
+      font-size:.78rem; font-weight:700;
+      padding:10px 16px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(0,0,0,.2);
+      display:flex; align-items:center; gap:8px;
+    }
+    .hero-tag-2 i { color: var(--orange); }
+
+    /* ===== CLIENTS STRIP ===== */
+    #clients {
+      background: var(--gray-50);
+      border-top:1px solid var(--gray-200);
+      border-bottom:1px solid var(--gray-200);
+      padding:28px 0;
+    }
+    .clients-inner {
+      display:flex; flex-wrap:wrap; align-items:center;
+      gap:24px 40px;
+    }
+    .clients-label {
+      font-size:.8rem; font-weight:600;
+      letter-spacing:.08em; text-transform:uppercase;
+      color: var(--gray-400);
+      white-space:nowrap;
+    }
+    .client-logos { display:flex; flex-wrap:wrap; align-items:center; gap:32px; }
+    .client-logo {
+      display:flex; align-items:center; gap:8px;
+      font-family: var(--font-head);
+      font-size:.9rem; font-weight:700;
+      color: var(--gray-400);
+      opacity:.7;
+      transition: var(--transition);
+    }
+    .client-logo:hover { opacity:1; color:var(--blue-mid); }
+    .client-logo i { font-size:1.1rem; }
+
+    /* ===== SERVICES ===== */
+    #services { padding:100px 0; background: var(--white); }
+    .services-head { text-align:center; margin-bottom:64px; }
+    .services-head .section-subtitle { margin-inline:auto; }
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:24px;
+    }
+    .service-card {
+      position:relative; overflow:hidden;
+      background: var(--white);
+      border:1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding:36px 28px;
+      transition: var(--transition);
+      cursor:default;
+    }
+    .service-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0;
+      height:3px;
+      background: linear-gradient(90deg, var(--blue-deep), var(--blue-light));
+      transform:scaleX(0); transform-origin:left;
+      transition: var(--transition);
+    }
+    .service-card:hover {
+      border-color: var(--blue-light);
+      box-shadow: var(--shadow-lg);
+      transform:translateY(-6px);
+    }
+    .service-card:hover::before { transform:scaleX(1); }
+    .service-card:nth-child(2):hover::before,
+    .service-card:nth-child(5):hover::before {
+      background: linear-gradient(90deg, var(--orange), var(--orange-dark));
+    }
+    .svc-icon-wrap {
+      width:56px; height:56px;
+      border-radius: var(--radius-md);
+      display:grid; place-items:center;
+      font-size:1.4rem;
+      margin-bottom:20px;
+      transition: var(--transition);
+    }
+    .svc-icon-blue { background: var(--blue-pale); color: var(--blue-mid); }
+    .svc-icon-orange { background: var(--orange-pale); color: var(--orange); }
+    .service-card:hover .svc-icon-blue { background: var(--blue-deep); color:white; }
+    .service-card:hover .svc-icon-orange { background: var(--orange); color:white; }
+    .svc-title {
+      font-family: var(--font-head);
+      font-size:1rem; font-weight:700;
+      color: var(--blue-deep);
+      margin-bottom:10px;
+    }
+    .svc-desc { font-size:.88rem; color: var(--gray-600); line-height:1.65; }
+    .svc-learn {
+      display:inline-flex; align-items:center; gap:6px;
+      margin-top:20px;
+      font-family: var(--font-head);
+      font-size:.82rem; font-weight:600;
+      color: var(--blue-mid);
+      transition: var(--transition);
+    }
+    .service-card:hover .svc-learn { color: var(--orange); gap:10px; }
+    .svc-corner-num {
+      position:absolute; top:16px; right:20px;
+      font-family: var(--font-head);
+      font-size:3rem; font-weight:800;
+      color: var(--gray-100);
+      line-height:1;
+      transition: var(--transition);
+    }
+    .service-card:hover .svc-corner-num { color: var(--blue-pale); }
+
+    /* ===== WHY CHOOSE US ===== */
+    #why {
+      padding:100px 0;
+      background: var(--blue-deep);
+      position:relative; overflow:hidden;
+    }
+    #why::before {
+      content:'';
+      position:absolute; inset:0;
+      background:radial-gradient(ellipse 60% 80% at 80% 50%, rgba(37,99,235,.25) 0%, transparent 60%);
+      pointer-events:none;
+    }
+    .why-inner {
+      position:relative; z-index:1;
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:80px; align-items:center;
+    }
+    .why-left .section-title { color:white; }
+    .why-left .section-subtitle { color:rgba(255,255,255,.7); }
+    .why-checklist {
+      display:flex; flex-direction:column; gap:14px;
+      margin-top:28px;
+    }
+    .why-check-item {
+      display:flex; align-items:flex-start; gap:12px;
+      font-size:.9rem; color:rgba(255,255,255,.8);
+    }
+    .check-icon {
+      flex-shrink:0;
+      width:22px; height:22px; border-radius:50%;
+      background:rgba(249,115,22,.2);
+      border:1px solid rgba(249,115,22,.4);
+      display:grid; place-items:center;
+      font-size:.65rem; color: var(--orange);
+      margin-top:2px;
+    }
+    .why-stats-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:20px;
+    }
+    .why-stat-card {
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius-lg);
+      padding:28px 24px;
+      text-align:center;
+      transition: var(--transition);
+      backdrop-filter:blur(8px);
+    }
+    .why-stat-card:hover {
+      background:rgba(255,255,255,.1);
+      border-color:rgba(255,255,255,.2);
+      transform:translateY(-4px);
+    }
+    .why-stat-icon {
+      font-size:2rem;
+      margin-bottom:14px;
+      display:block;
+    }
+    .why-stat-num {
+      font-family: var(--font-head);
+      font-size:1.7rem; font-weight:800;
+      color: var(--white); margin-bottom:6px;
+    }
+    .why-stat-num .accent { color: var(--orange); }
+    .why-stat-title {
+      font-family: var(--font-head);
+      font-size:.85rem; font-weight:600;
+      color: var(--white); margin-bottom:6px;
+    }
+    .why-stat-desc { font-size:.78rem; color:rgba(255,255,255,.55); line-height:1.5; }
+
+    /* ===== HOW IT WORKS ===== */
+    #how { padding:100px 0; background: var(--gray-50); }
+    .how-head { text-align:center; margin-bottom:72px; }
+    .how-head .section-subtitle { margin-inline:auto; }
+    .how-steps {
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      gap:0;
+      position:relative;
+    }
+    /* Connecting line */
+    .how-steps::before {
+      content:'';
+      position:absolute;
+      top:56px; left:calc(16.66% + 28px); right:calc(16.66% + 28px);
+      height:2px;
+      background: linear-gradient(90deg, var(--blue-light), var(--orange));
+      z-index:0;
+    }
+    .how-step {
+      position:relative; z-index:1;
+      text-align:center; padding:0 24px;
+    }
+    .step-num-wrap {
+      position:relative; display:inline-block; margin-bottom:28px;
+    }
+    .step-circle {
+      width:112px; height:112px;
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      flex-direction:column; gap:2px;
+      margin-inline:auto;
+      font-size:1.6rem;
+      transition: var(--transition);
+      position:relative;
+    }
+    .how-step:nth-child(1) .step-circle { background: var(--blue-pale); color: var(--blue-mid); border:3px solid var(--blue-light); }
+    .how-step:nth-child(2) .step-circle { background: var(--orange-pale); color: var(--orange); border:3px solid var(--orange); }
+    .how-step:nth-child(3) .step-circle { background: var(--blue-pale); color: var(--blue-mid); border:3px solid var(--blue-light); }
+    .how-step:hover .step-circle {
+      transform:scale(1.08);
+      box-shadow: var(--shadow-md);
+    }
+    .step-num-badge {
+      position:absolute; top:-8px; right:-8px;
+      width:28px; height:28px; border-radius:50%;
+      background: var(--blue-deep);
+      color:white;
+      font-family: var(--font-head);
+      font-size:.75rem; font-weight:700;
+      display:grid; place-items:center;
+      border:2px solid white;
+    }
+    .how-step:nth-child(2) .step-num-badge { background: var(--orange); }
+    .step-title {
+      font-family: var(--font-head);
+      font-size:1.1rem; font-weight:700;
+      color: var(--blue-deep);
+      margin-bottom:10px;
+    }
+    .step-desc { font-size:.88rem; color: var(--gray-600); line-height:1.65; }
+    .step-arrow {
+      position:absolute; top:56px; right:-20px;
+      transform:translateY(-50%);
+      width:40px; height:40px; border-radius:50%;
+      background: var(--white);
+      border:2px solid var(--gray-200);
+      display:grid; place-items:center;
+      font-size:.8rem; color: var(--orange);
+      z-index:2;
+    }
+    .how-step:last-child .step-arrow { display:none; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { padding:100px 0; background: var(--white); }
+    .test-head { text-align:center; margin-bottom:64px; }
+    .test-head .section-subtitle { margin-inline:auto; }
+    .test-grid {
+      display:grid; grid-template-columns:1fr 1fr;
+      gap:28px;
+    }
+    .test-card {
+      background: var(--gray-50);
+      border:1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding:36px;
+      position:relative;
+      transition: var(--transition);
+    }
+    .test-card:hover {
+      box-shadow: var(--shadow-md);
+      border-color: var(--blue-light);
+      transform:translateY(-4px);
+    }
+    .test-quote-icon {
+      font-size:2.5rem;
+      color: var(--blue-pale);
+      line-height:1;
+      margin-bottom:16px;
+      font-family:Georgia,serif;
+    }
+    .test-text {
+      font-size:.95rem;
+      color: var(--text-body);
+      line-height:1.75;
+      margin-bottom:24px;
+      font-style:italic;
+    }
+    .test-author {
+      display:flex; align-items:center; gap:14px;
+      border-top:1px solid var(--gray-200);
+      padding-top:20px;
+    }
+    .test-avatar {
+      width:48px; height:48px; border-radius:50%;
+      display:grid; place-items:center;
+      font-family: var(--font-head);
+      font-size:1rem; font-weight:700;
+      color: white; flex-shrink:0;
+    }
+    .test-name {
+      font-family: var(--font-head);
+      font-size:.9rem; font-weight:700;
+      color: var(--blue-deep);
+    }
+    .test-role { font-size:.78rem; color: var(--gray-400); margin-top:2px; }
+    .test-stars { display:flex; gap:3px; color: var(--orange); font-size:.85rem; margin-bottom:16px; }
+    .test-badge {
+      position:absolute; top:24px; right:24px;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      font-family: var(--font-head);
+      font-size:.7rem; font-weight:600;
+      padding:4px 10px; border-radius:99px;
+    }
+
+    /* ===== PRICING ===== */
+    #pricing { padding:100px 0; background: var(--gray-50); }
+    .pricing-head { text-align:center; margin-bottom:64px; }
+    .pricing-head .section-subtitle { margin-inline:auto; }
+    .pricing-grid {
+      display:grid; grid-template-columns:repeat(3, 1fr);
+      gap:24px; align-items:start;
+    }
+    .pricing-card {
+      background: var(--white);
+      border:1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding:36px 28px;
+      position:relative;
+      transition: var(--transition);
+    }
+    .pricing-card:hover {
+      box-shadow: var(--shadow-lg);
+      transform:translateY(-6px);
+    }
+    .pricing-card.featured {
+      background: var(--blue-deep);
+      border-color: var(--blue-deep);
+      transform:scale(1.04);
+    }
+    .pricing-card.featured:hover { transform:scale(1.04) translateY(-6px); }
+    .featured-badge {
+      position:absolute; top:-14px; left:50%; transform:translateX(-50%);
+      background: var(--orange);
+      color:white;
+      font-family: var(--font-head);
+      font-size:.72rem; font-weight:700;
+      letter-spacing:.06em; text-transform:uppercase;
+      padding:5px 18px; border-radius:99px;
+      white-space:nowrap;
+      box-shadow: 0 4px 12px rgba(249,115,22,.4);
+    }
+    .plan-name {
+      font-family: var(--font-head);
+      font-size:.8rem; font-weight:600;
+      letter-spacing:.1em; text-transform:uppercase;
+      color: var(--orange);
+      margin-bottom:8px;
+    }
+    .featured .plan-name { color: rgba(255,255,255,.7); }
+    .plan-title {
+      font-family: var(--font-head);
+      font-size:1.5rem; font-weight:700;
+      color: var(--blue-deep);
+      margin-bottom:4px;
+    }
+    .featured .plan-title { color:white; }
+    .plan-tagline { font-size:.82rem; color: var(--gray-400); margin-bottom:28px; }
+    .featured .plan-tagline { color:rgba(255,255,255,.55); }
+    .plan-divider {
+      height:1px; background: var(--gray-200);
+      margin-bottom:24px;
+    }
+    .featured .plan-divider { background:rgba(255,255,255,.12); }
+    .plan-features { display:flex; flex-direction:column; gap:12px; margin-bottom:32px; }
+    .plan-feat {
+      display:flex; align-items:flex-start; gap:10px;
+      font-size:.85rem; color: var(--text-body);
+    }
+    .featured .plan-feat { color:rgba(255,255,255,.8); }
+    .plan-feat i {
+      font-size:.8rem; color: var(--orange);
+      margin-top:3px; flex-shrink:0;
+    }
+    .pricing-cta {
+      display:block; text-align:center;
+      font-family: var(--font-head);
+      font-size:.9rem; font-weight:600;
+      padding:13px 20px;
+      border-radius: var(--radius-md);
+      border:2px solid transparent;
+      transition: var(--transition);
+      cursor:pointer;
+    }
+    .pricing-cta-outline {
+      border-color: var(--blue-deep);
+      color: var(--blue-deep);
+    }
+    .pricing-cta-outline:hover { background: var(--blue-deep); color:white; }
+    .pricing-cta-primary {
+      background: var(--orange); color:white;
+      border-color: var(--orange);
+      box-shadow: 0 4px 16px rgba(249,115,22,.35);
+    }
+    .pricing-cta-primary:hover {
+      background: var(--orange-dark); border-color: var(--orange-dark);
+      transform:translateY(-2px);
+    }
+    .pricing-note {
+      text-align:center; margin-top:36px;
+      font-size:.85rem; color: var(--gray-400);
+    }
+    .pricing-note a { color: var(--blue-mid); font-weight:600; }
+
+    /* ===== CONTACT ===== */
+    #contact { padding:100px 0; background: var(--white); }
+    .contact-inner {
+      display:grid; grid-template-columns:1fr 1.4fr;
+      gap:64px; align-items:start;
+    }
+    .contact-info .section-subtitle { margin-bottom:36px; }
+    .contact-detail {
+      display:flex; align-items:flex-start; gap:14px;
+      margin-bottom:24px;
+    }
+    .contact-icon {
+      width:44px; height:44px; border-radius: var(--radius-md);
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      display:grid; place-items:center;
+      font-size:1rem; flex-shrink:0;
+    }
+    .contact-detail-label {
+      font-family: var(--font-head);
+      font-size:.78rem; font-weight:600;
+      letter-spacing:.06em; text-transform:uppercase;
+      color: var(--gray-400); margin-bottom:4px;
+    }
+    .contact-detail-value {
+      font-size:.92rem; color: var(--blue-deep); font-weight:500;
+    }
+    .social-links {
+      display:flex; gap:12px; margin-top:36px;
+    }
+    .social-link {
+      width:40px; height:40px; border-radius: var(--radius-sm);
+      background: var(--gray-100);
+      color: var(--gray-600);
+      display:grid; place-items:center;
+      font-size:.95rem;
+      transition: var(--transition);
+    }
+    .social-link:hover {
+      background: var(--blue-deep);
+      color:white;
+      transform:translateY(-3px);
+    }
+
+    /* Form */
+    .contact-form {
+      background: var(--gray-50);
+      border:1px solid var(--gray-200);
+      border-radius: var(--radius-xl);
+      padding:40px;
+    }
+    .form-title {
+      font-family: var(--font-head);
+      font-size:1.2rem; font-weight:700;
+      color: var(--blue-deep);
+      margin-bottom:6px;
+    }
+    .form-sub { font-size:.85rem; color: var(--gray-400); margin-bottom:28px; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .form-group { display:flex; flex-direction:column; gap:7px; margin-bottom:18px; }
+    .form-group label {
+      font-family: var(--font-head);
+      font-size:.78rem; font-weight:600;
+      color: var(--gray-600);
+      letter-spacing:.03em;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width:100%;
+      padding:12px 16px;
+      border:1.5px solid var(--gray-200);
+      border-radius: var(--radius-md);
+      font-family: var(--font-body);
+      font-size:.9rem;
+      color: var(--gray-800);
+      background:white;
+      outline:none;
+      transition: var(--transition);
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--blue-light);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+    }
+    .form-group textarea { resize:vertical; min-height:120px; }
+    .form-btn {
+      width:100%; padding:14px;
+      background: var(--blue-deep);
+      color:white;
+      font-family: var(--font-head);
+      font-size:.95rem; font-weight:600;
+      border:none; border-radius: var(--radius-md);
+      cursor:pointer; transition: var(--transition);
+      display:flex; align-items:center; justify-content:center; gap:10px;
+    }
+    .form-btn:hover {
+      background: var(--blue-mid);
+      box-shadow: var(--shadow-md);
+      transform:translateY(-2px);
+    }
+    .form-success {
+      display:none;
+      text-align:center; padding:32px;
+      background: rgba(34,197,94,.06);
+      border:1px solid rgba(34,197,94,.2);
+      border-radius: var(--radius-lg);
+    }
+    .form-success.show { display:block; }
+    .form-success i { font-size:2.5rem; color:#22c55e; margin-bottom:12px; }
+    .form-success p {
+      font-family: var(--font-head);
+      font-size:1rem; font-weight:600;
+      color: var(--blue-deep);
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--gray-800);
+      color:rgba(255,255,255,.65);
+      padding:60px 0 28px;
+    }
+    .footer-top {
+      display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr;
+      gap:48px; margin-bottom:48px;
+    }
+    .footer-brand-desc {
+      font-size:.85rem; line-height:1.7;
+      margin:16px 0 24px;
+    }
+    .footer-logo {
+      display:flex; align-items:center; gap:10px;
+      font-family: var(--font-head);
+      font-size:1.1rem; font-weight:700;
+      color:white;
+    }
+    .footer-logo-icon {
+      width:32px; height:32px; border-radius:7px;
+      background: var(--orange);
+      display:grid; place-items:center;
+      font-size:.9rem;
+    }
+    .footer-col-title {
+      font-family: var(--font-head);
+      font-size:.78rem; font-weight:600;
+      letter-spacing:.1em; text-transform:uppercase;
+      color:rgba(255,255,255,.4);
+      margin-bottom:16px;
+    }
+    .footer-links { display:flex; flex-direction:column; gap:10px; }
+    .footer-links a {
+      font-size:.85rem;
+      color:rgba(255,255,255,.6);
+      transition: var(--transition);
+    }
+    .footer-links a:hover { color:white; padding-left:4px; }
+    .footer-bottom {
+      border-top:1px solid rgba(255,255,255,.08);
+      padding-top:24px;
+      display:flex; flex-wrap:wrap;
+      align-items:center; justify-content:space-between;
+      gap:12px;
+    }
+    .footer-copy { font-size:.8rem; color:rgba(255,255,255,.4); }
+    .footer-copy a { color: var(--orange); }
+    .footer-bottom-links {
+      display:flex; gap:20px;
+    }
+    .footer-bottom-links a {
+      font-size:.8rem; color:rgba(255,255,255,.4);
+      transition: var(--transition);
+    }
+    .footer-bottom-links a:hover { color:white; }
+
+    /* ===== WHATSAPP FLOATING ===== */
+    .wa-float {
+      position:fixed; bottom:28px; right:28px;
+      display:flex; flex-direction:column; align-items:flex-end; gap:10px;
+      z-index:1000;
+    }
+    .wa-tooltip {
+      background:white;
+      border-radius: var(--radius-md);
+      padding:12px 16px;
+      box-shadow: var(--shadow-lg);
+      font-size:.85rem; color: var(--gray-800);
+      max-width:200px; line-height:1.5;
+      border:1px solid var(--gray-200);
+      display:none;
+      position:relative;
+    }
+    .wa-tooltip::after {
+      content:'';
+      position:absolute; bottom:-7px; right:18px;
+      width:0; height:0;
+      border-left:7px solid transparent;
+      border-right:7px solid transparent;
+      border-top:7px solid white;
+    }
+    .wa-tooltip strong { display:block; color:#075E54; margin-bottom:3px; font-family: var(--font-head); font-size:.82rem; }
+    .wa-tooltip.visible { display:block; animation: waBubbleIn .3s ease; }
+    @keyframes waBubbleIn {
+      from { opacity:0; transform:translateY(6px) scale(.97); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+    .wa-btn {
+      width:56px; height:56px; border-radius:50%;
+      background:#25D366; color:white;
+      display:grid; place-items:center;
+      font-size:1.65rem;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      text-decoration:none;
+      transition: transform var(--transition), box-shadow var(--transition);
+      position:relative;
+    }
+    .wa-btn:hover { transform:scale(1.1); box-shadow: 0 10px 32px rgba(37,211,102,.55); }
+    .wa-pulse {
+      position:absolute; inset:0; border-radius:50%;
+      background:rgba(37,211,102,.35);
+      animation: waPulse 2.2s ease infinite;
+    }
+    @keyframes waPulse {
+      0%   { transform:scale(1); opacity:.8; }
+      70%  { transform:scale(1.6); opacity:0; }
+      100% { transform:scale(1.6); opacity:0; }
+    }
+
+    /* ===== WHATSAPP CONTACT CARD ===== */
+    .wa-contact-card {
+      display:flex; align-items:center; gap:14px;
+      background:#f0fdf4;
+      border:1.5px solid #bbf7d0;
+      border-radius: var(--radius-md);
+      padding:14px 18px; margin-top:8px;
+      text-decoration:none;
+      transition: var(--transition);
+    }
+    .wa-contact-card:hover { background:#dcfce7; transform:translateX(4px); }
+    .wa-contact-card-icon {
+      width:44px; height:44px; border-radius: var(--radius-md);
+      background:#25D366; color:white;
+      display:grid; place-items:center;
+      font-size:1.35rem; flex-shrink:0;
+    }
+    .wa-contact-card-label {
+      font-family: var(--font-head);
+      font-size:.78rem; font-weight:600;
+      letter-spacing:.06em; text-transform:uppercase;
+      color:#16a34a; margin-bottom:3px;
+    }
+    .wa-contact-card-value {
+      font-size:.9rem; color:#15803d; font-weight:500;
+    }
+
+    /* ===== BACK TO TOP ===== */
+    #back-top {
+      position:fixed; bottom:28px; right:96px;
+      width:44px; height:44px; border-radius:50%;
+      background: var(--orange);
+      color:white;
+      display:grid; place-items:center;
+      font-size:.9rem;
+      box-shadow: 0 4px 16px rgba(249,115,22,.4);
+      cursor:pointer; border:none;
+      transition: var(--transition);
+      opacity:0; pointer-events:none;
+      z-index:999;
+    }
+    #back-top.show { opacity:1; pointer-events:auto; }
+    #back-top:hover { background: var(--orange-dark); transform:translateY(-3px); }
+
+    /* ===== SCROLL ANIMATIONS ===== */
+    .fade-up {
+      opacity:0; transform:translateY(30px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .fade-up.visible { opacity:1; transform:none; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width:1024px) {
+      .services-grid { grid-template-columns:repeat(2, 1fr); }
+      .footer-top { grid-template-columns:1fr 1fr; }
+      .hero-inner { gap:40px; }
+    }
+    @media (max-width:768px) {
+      :root { --nav-h:64px; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+
+      .hero-inner { grid-template-columns:1fr; gap:40px; }
+      .hero-visual { display:none; }
+      .hero-title { font-size:2rem; }
+      .hero-btns { flex-direction:column; }
+      .hero-btns .btn { justify-content:center; }
+
+      #why .why-inner { grid-template-columns:1fr; gap:48px; }
+      .why-stats-grid { grid-template-columns:1fr 1fr; }
+
+      .how-steps { grid-template-columns:1fr; gap:48px; }
+      .how-steps::before { display:none; }
+      .step-arrow { display:none; }
+
+      .test-grid { grid-template-columns:1fr; }
+
+      .pricing-grid { grid-template-columns:1fr; }
+      .pricing-card.featured { transform:none; }
+      .pricing-card.featured:hover { transform:translateY(-6px); }
+
+      .contact-inner { grid-template-columns:1fr; gap:40px; }
+      .form-row { grid-template-columns:1fr; }
+
+      .footer-top { grid-template-columns:1fr; gap:32px; }
+      .footer-bottom { flex-direction:column; align-items:flex-start; }
+
+      .services-grid { grid-template-columns:1fr; }
+    }
+    @media (max-width:480px) {
+      .hero-stats { gap:20px; }
+      .why-stats-grid { grid-template-columns:1fr; }
+      .container { padding-inline:18px; }
+      .contact-form { padding:24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="nav-logo-icon"><i class="fas fa-network-wired"></i></div>
+      TechBridge<span style="color:var(--orange);">IT</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Clients</a></li>
+      <li><a href="#contact" class="nav-cta">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Open menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="#why" class="mobile-link">Why Us</a>
+    <a href="#how" class="mobile-link">How It Works</a>
+    <a href="#pricing" class="mobile-link">Pricing</a>
+    <a href="#testimonials" class="mobile-link">Clients</a>
+    <a href="#contact" class="nav-cta mobile-link">Get a Free Consultation</a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-shape hero-shape-1"></div>
+  <div class="hero-shape hero-shape-2"></div>
+  <div class="hero-shape hero-shape-3"></div>
+
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Left -->
+      <div class="hero-content">
+        <div class="hero-badge">
+          <i class="fas fa-map-marker-alt"></i>
+          Proudly Based in Kampala, Uganda
+        </div>
+        <h1 class="hero-title">
+          Reliable IT Solutions for<br>
+          <span class="accent">Growing Ugandan</span><br>
+          Businesses
+        </h1>
+        <p class="hero-subtitle">
+          TechBridge IT Solutions is your trusted local Microsoft partner — delivering enterprise-grade managed IT services, cloud solutions, and 24/7 support tailored for East African SMBs.
+        </p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">
+            <i class="fas fa-calendar-check"></i>
+            Get a Free Consultation
+          </a>
+          <a href="#services" class="btn btn-outline">
+            <i class="fas fa-th-large"></i>
+            Our Services
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">50<span>+</span></span>
+            <span class="hero-stat-label">SMBs Served</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">99<span>%</span></span>
+            <span class="hero-stat-label">Uptime Guarantee</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">&lt;4<span>hr</span></span>
+            <span class="hero-stat-label">Avg. Response Time</span>
+          </div>
+          <div class="hero-stat-item">
+            <span class="hero-stat-num">5<span>★</span></span>
+            <span class="hero-stat-label">Client Rating</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right visual -->
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="hero-card-icon"><i class="fas fa-shield-halved"></i></div>
+            <div>
+              <div class="hero-card-title">Managed IT Dashboard</div>
+              <div class="hero-card-sub">All systems operational</div>
+            </div>
+          </div>
+          <div class="service-pill-list">
+            <div class="service-pill">
+              <div class="pill-icon" style="background:rgba(37,99,235,.25)"><i class="fab fa-microsoft"></i></div>
+              <span class="pill-text">Microsoft 365 Active</span>
+              <span class="pill-check"><i class="fas fa-check"></i></span>
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon" style="background:rgba(249,115,22,.25)"><i class="fas fa-cloud"></i></div>
+              <span class="pill-text">Azure Cloud Secured</span>
+              <span class="pill-check"><i class="fas fa-check"></i></span>
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon" style="background:rgba(168,85,247,.25)"><i class="fas fa-user-shield"></i></div>
+              <span class="pill-text">Endpoint Protection</span>
+              <span class="pill-check"><i class="fas fa-check"></i></span>
+            </div>
+            <div class="service-pill">
+              <div class="pill-icon" style="background:rgba(34,197,94,.25)"><i class="fas fa-network-wired"></i></div>
+              <span class="pill-text">Network Monitoring</span>
+              <span class="pill-check"><i class="fas fa-check"></i></span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-tag">Microsoft Partner ✓</div>
+        <div class="hero-tag-2"><i class="fas fa-headset"></i> 24/7 Local Support</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLIENTS STRIP ===== -->
+<section id="clients">
+  <div class="container">
+    <div class="clients-inner">
+      <span class="clients-label">Trusted by Kampala Businesses</span>
+      <div class="client-logos">
+        <div class="client-logo"><i class="fas fa-building"></i> Pearl Finance</div>
+        <div class="client-logo"><i class="fas fa-store"></i> Kampala Traders</div>
+        <div class="client-logo"><i class="fas fa-graduation-cap"></i> Nile Academy</div>
+        <div class="client-logo"><i class="fas fa-heartbeat"></i> Aga Clinic</div>
+        <div class="client-logo"><i class="fas fa-truck"></i> UgaFreight Ltd</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICES ===== -->
+<section id="services">
+  <div class="container">
+    <div class="services-head fade-up">
+      <span class="section-label">What We Do</span>
+      <h2 class="section-title">Comprehensive IT Services for <span>Every Business Need</span></h2>
+      <p class="section-subtitle">From cloud migration to day-to-day IT support — we've got your technology fully covered so you can focus on growing your business.</p>
+    </div>
+
+    <div class="services-grid">
+
+      <div class="service-card fade-up">
+        <span class="svc-corner-num">01</span>
+        <div class="svc-icon-wrap svc-icon-blue"><i class="fab fa-microsoft"></i></div>
+        <h3 class="svc-title">Microsoft 365 Management</h3>
+        <p class="svc-desc">Full deployment, licensing, and administration of Microsoft 365 — including Teams, Exchange Online, SharePoint, and OneDrive for seamless business collaboration.</p>
+        <span class="svc-learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card fade-up">
+        <span class="svc-corner-num">02</span>
+        <div class="svc-icon-wrap svc-icon-orange"><i class="fas fa-cloud"></i></div>
+        <h3 class="svc-title">Azure Cloud Solutions</h3>
+        <p class="svc-desc">Migrate, manage, and optimise your workloads on Microsoft Azure. We design scalable cloud architectures that reduce costs and boost performance for your organisation.</p>
+        <span class="svc-learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card fade-up">
+        <span class="svc-corner-num">03</span>
+        <div class="svc-icon-wrap svc-icon-blue"><i class="fas fa-id-badge"></i></div>
+        <h3 class="svc-title">Active Directory & Identity</h3>
+        <p class="svc-desc">Secure user identity and access management with Microsoft Entra ID (Azure AD), Single Sign-On, Multi-Factor Authentication, and conditional access policies.</p>
+        <span class="svc-learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card fade-up">
+        <span class="svc-corner-num">04</span>
+        <div class="svc-icon-wrap svc-icon-orange"><i class="fas fa-headset"></i></div>
+        <h3 class="svc-title">IT Support & Helpdesk</h3>
+        <p class="svc-desc">Responsive local helpdesk support with remote and on-site troubleshooting. Our Kampala-based technicians resolve issues fast so your team stays productive every day.</p>
+        <span class="svc-learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card fade-up">
+        <span class="svc-corner-num">05</span>
+        <div class="svc-icon-wrap svc-icon-blue"><i class="fas fa-shield-halved"></i></div>
+        <h3 class="svc-title">Cybersecurity & Endpoint Protection</h3>
+        <p class="svc-desc">Protect your business from threats with Microsoft Defender, endpoint security management, email filtering, security audits, and staff cybersecurity awareness training.</p>
+        <span class="svc-learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+      <div class="service-card fade-up">
+        <span class="svc-corner-num">06</span>
+        <div class="svc-icon-wrap svc-icon-orange"><i class="fas fa-network-wired"></i></div>
+        <h3 class="svc-title">Network Setup & Management</h3>
+        <p class="svc-desc">Design and deploy reliable wired and wireless networks for your offices. We handle structured cabling, router/switch configuration, VPNs, and ongoing network monitoring.</p>
+        <span class="svc-learn">Learn more <i class="fas fa-arrow-right"></i></span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHY CHOOSE US ===== -->
+<section id="why">
+  <div class="container">
+    <div class="why-inner">
+      <div class="why-left fade-up">
+        <span class="section-label">Why TechBridge</span>
+        <h2 class="section-title">Your Local IT Partner, <span>Built for Uganda</span></h2>
+        <p class="section-subtitle" style="color:rgba(255,255,255,.7)">We combine Microsoft-certified expertise with genuine local presence and an understanding of the Ugandan business landscape.</p>
+        <div class="why-checklist">
+          <div class="why-check-item">
+            <span class="check-icon"><i class="fas fa-check"></i></span>
+            Kampala-based team offering on-site support and fast response
+          </div>
+          <div class="why-check-item">
+            <span class="check-icon"><i class="fas fa-check"></i></span>
+            Microsoft Certified professionals with proven Azure &amp; M365 expertise
+          </div>
+          <div class="why-check-item">
+            <span class="check-icon"><i class="fas fa-check"></i></span>
+            Transparent, affordable flat-rate pricing — no hidden fees
+          </div>
+          <div class="why-check-item">
+            <span class="check-icon"><i class="fas fa-check"></i></span>
+            Proactive monitoring to catch problems before they impact you
+          </div>
+          <div class="why-check-item">
+            <span class="check-icon"><i class="fas fa-check"></i></span>
+            Dedicated account manager who knows your business inside out
+          </div>
+        </div>
+      </div>
+      <div class="why-stats-grid fade-up">
+        <div class="why-stat-card">
+          <span class="why-stat-icon">📍</span>
+          <div class="why-stat-num">Local <span class="accent">Support</span></div>
+          <div class="why-stat-title">Kampala-Based</div>
+          <div class="why-stat-desc">On-site technicians available across Greater Kampala within hours</div>
+        </div>
+        <div class="why-stat-card">
+          <span class="why-stat-icon">🏆</span>
+          <div class="why-stat-num">Microsoft <span class="accent">Certified</span></div>
+          <div class="why-stat-title">Official Partner</div>
+          <div class="why-stat-desc">Certified in Azure, Microsoft 365, and Security solutions</div>
+        </div>
+        <div class="why-stat-card">
+          <span class="why-stat-icon">⚡</span>
+          <div class="why-stat-num">&lt;4<span class="accent">hr</span></div>
+          <div class="why-stat-title">Response Time</div>
+          <div class="why-stat-desc">Average first response under 4 hours — critical issues resolved faster</div>
+        </div>
+        <div class="why-stat-card">
+          <span class="why-stat-icon">💰</span>
+          <div class="why-stat-num">Affordable <span class="accent">Plans</span></div>
+          <div class="why-stat-title">SMB-Friendly Pricing</div>
+          <div class="why-stat-desc">Enterprise-grade IT at packages designed for Ugandan small businesses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOW IT WORKS ===== -->
+<section id="how">
+  <div class="container">
+    <div class="how-head fade-up">
+      <span class="section-label">The Process</span>
+      <h2 class="section-title">Getting Started is <span>Simple</span></h2>
+      <p class="section-subtitle">We take the complexity out of IT. Here's how we get you up and running in three straightforward steps.</p>
+    </div>
+
+    <div class="how-steps">
+      <div class="how-step fade-up">
+        <div class="step-num-wrap">
+          <div class="step-circle">
+            <i class="fas fa-comments"></i>
+          </div>
+          <span class="step-num-badge">1</span>
+        </div>
+        <h3 class="step-title">Consult</h3>
+        <p class="step-desc">We start with a free, no-obligation consultation to understand your business, audit your current IT environment, and identify gaps and opportunities for improvement.</p>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+
+      <div class="how-step fade-up">
+        <div class="step-num-wrap">
+          <div class="step-circle">
+            <i class="fas fa-rocket"></i>
+          </div>
+          <span class="step-num-badge">2</span>
+        </div>
+        <h3 class="step-title">Onboard</h3>
+        <p class="step-desc">We deploy solutions, migrate your data, configure your systems, and train your staff — all with minimal disruption to your day-to-day business operations.</p>
+        <div class="step-arrow"><i class="fas fa-chevron-right"></i></div>
+      </div>
+
+      <div class="how-step fade-up">
+        <div class="step-num-wrap">
+          <div class="step-circle">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <span class="step-num-badge">3</span>
+        </div>
+        <h3 class="step-title">Manage</h3>
+        <p class="step-desc">Sit back while we proactively monitor, maintain, and optimise your IT environment — with regular reporting and a dedicated account manager keeping you informed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimonials">
+  <div class="container">
+    <div class="test-head fade-up">
+      <span class="section-label">Client Stories</span>
+      <h2 class="section-title">What Our <span>Clients Say</span></h2>
+      <p class="section-subtitle">Real experiences from Ugandan businesses who've trusted TechBridge to manage their IT infrastructure.</p>
+    </div>
+
+    <div class="test-grid">
+      <div class="test-card fade-up">
+        <div class="test-badge">Microsoft 365 Client</div>
+        <div class="test-quote-icon">"</div>
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">
+          Before TechBridge, our team was using different tools and constantly losing files. They moved us onto Microsoft 365 and set everything up perfectly — Teams, OneDrive, shared calendars. The difference has been incredible. Our productivity doubled within the first month and their support team is always reachable when we have a question.
+        </p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue-light))">AK</div>
+          <div>
+            <div class="test-name">Amina Kato</div>
+            <div class="test-role">Director, Pearl Finance Group — Kampala</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="test-card fade-up">
+        <div class="test-badge">Azure Cloud Client</div>
+        <div class="test-quote-icon">"</div>
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+          <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">
+          As a growing trading company, we needed reliable IT without the cost of an internal IT department. TechBridge gave us exactly that. They set up our network, moved us to Azure cloud, and now monitor everything around the clock. When we had a server issue at a critical time, they resolved it in under two hours. Truly excellent local service.
+        </p>
+        <div class="test-author">
+          <div class="test-avatar" style="background:linear-gradient(135deg,var(--orange),var(--orange-dark))">JM</div>
+          <div>
+            <div class="test-name">Joseph Muwanga</div>
+            <div class="test-role">CEO, Kampala General Traders — Nakasero</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRICING ===== -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-head fade-up">
+      <span class="section-label">Pricing Plans</span>
+      <h2 class="section-title">Simple, Transparent <span>Pricing</span></h2>
+      <p class="section-subtitle">Choose the plan that fits your business. All plans include local support, proactive monitoring, and a dedicated account manager.</p>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- Basic -->
+      <div class="pricing-card fade-up">
+        <div class="plan-name">Starter</div>
+        <div class="plan-title">Basic</div>
+        <div class="plan-tagline">For small teams up to 10 users</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Microsoft 365 Setup & Management</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Helpdesk Support (Business Hours)</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Basic Endpoint Protection</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Monthly IT Health Report</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Remote Support Included</div>
+          <div class="plan-feat" style="opacity:.4"><i class="fas fa-times-circle" style="color:var(--gray-400)"></i> Azure Cloud Services</div>
+          <div class="plan-feat" style="opacity:.4"><i class="fas fa-times-circle" style="color:var(--gray-400)"></i> On-site Priority Support</div>
+        </div>
+        <a href="#contact" class="pricing-cta pricing-cta-outline">Contact Us for Pricing</a>
+      </div>
+
+      <!-- Business (featured) -->
+      <div class="pricing-card featured fade-up">
+        <div class="featured-badge">Most Popular</div>
+        <div class="plan-name">Best Value</div>
+        <div class="plan-title">Business</div>
+        <div class="plan-tagline">For growing teams of 10–50 users</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Everything in Basic</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Azure Cloud Setup & Management</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Active Directory & MFA</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> 24/7 Monitoring & Alerts</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Advanced Cybersecurity Package</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> On-site Support (8 visits/year)</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Quarterly Business Reviews</div>
+        </div>
+        <a href="#contact" class="pricing-cta pricing-cta-primary">Contact Us for Pricing</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card fade-up">
+        <div class="plan-name">Full Coverage</div>
+        <div class="plan-title">Enterprise</div>
+        <div class="plan-tagline">For larger organisations 50+ users</div>
+        <div class="plan-divider"></div>
+        <div class="plan-features">
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Everything in Business</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Dedicated IT Account Manager</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Custom Azure Architecture</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Unlimited On-site Support</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> SOC & Compliance Management</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> Staff IT Training Programme</div>
+          <div class="plan-feat"><i class="fas fa-check-circle"></i> SLA-Backed Response Times</div>
+        </div>
+        <a href="#contact" class="pricing-cta pricing-cta-outline">Contact Us for Pricing</a>
+      </div>
+    </div>
+
+    <p class="pricing-note fade-up">
+      All prices are tailored to your specific business needs. <a href="#contact">Reach out for a custom quote</a> — no obligation.
+    </p>
+  </div>
+</section>
+
+<!-- ===== CONTACT ===== -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <!-- Info -->
+      <div class="contact-info fade-up">
+        <span class="section-label">Get in Touch</span>
+        <h2 class="section-title">Let's Talk About <span>Your IT Needs</span></h2>
+        <p class="section-subtitle">Ready to simplify your IT? Fill in the form and our team will get back to you within one business day — usually much sooner.</p>
+
+        <div style="margin-top:36px">
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-detail-label">Office Address</div>
+              <div class="contact-detail-value">Plot 45, Kira Road, Kamwokya<br>Kampala, Uganda</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-detail-label">Phone</div>
+              <div class="contact-detail-value">+256 700 000 000</div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-detail-label">Email</div>
+              <div class="contact-detail-value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="2a424f4646456a5e4f49424858434e4d4f435e044945045f4d">[email&#160;protected]</a></div>
+            </div>
+          </div>
+          <div class="contact-detail">
+            <div class="contact-icon"><i class="fas fa-clock"></i></div>
+            <div>
+              <div class="contact-detail-label">Business Hours</div>
+              <div class="contact-detail-value">Mon–Fri: 8:00 AM – 6:00 PM EAT<br>Sat: 9:00 AM – 1:00 PM</div>
+            </div>
+          </div>
+
+          <!-- WhatsApp direct contact -->
+          <a href="https://wa.me/256771882669?text=Hello%20TechBridge%20IT!%20I%20would%20like%20to%20learn%20more%20about%20your%20IT%20services." target="_blank" rel="noopener" class="wa-contact-card">
+            <div class="wa-contact-card-icon"><i class="fab fa-whatsapp"></i></div>
+            <div>
+              <div class="wa-contact-card-label">Chat on WhatsApp</div>
+              <div class="wa-contact-card-value">+256 771 882 669 · Tap to message us</div>
+            </div>
+          </a>
+        </div>
+
+        <div class="social-links">
+          <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="social-link" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+          <a href="https://wa.me/256771882669?text=Hello%20TechBridge%20IT!" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form fade-up" id="contactFormWrap">
+        <div class="form-title">Send Us a Message</div>
+        <div class="form-sub">We typically respond within a few hours during business hours.</div>
+
+        <form id="contactForm" action="https://formspree.io/f/xeeryayy" method="POST" novalidate>
+          <!-- Formspree: replies go to cletuskyle2@gmail.com — update the form ID at formspree.io -->
+          <input type="hidden" name="_replyto" value="cletuskyle2@gmail.com">
+          <input type="hidden" name="_subject" value="New Enquiry – TechBridge IT Solutions">
+          <input type="text" name="_gotcha" style="display:none">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fname">Full Name *</label>
+              <input type="text" id="fname" name="name" placeholder="e.g. Amina Nakato" required />
+            </div>
+            <div class="form-group">
+              <label for="femail">Email Address *</label>
+              <input type="email" id="femail" name="email" placeholder="you@company.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="fphone">Phone Number</label>
+              <input type="tel" id="fphone" name="phone" placeholder="+256 7XX XXX XXX" />
+            </div>
+            <div class="form-group">
+              <label for="fservice">Service of Interest</label>
+              <select id="fservice" name="service">
+                <option value="">Select a service…</option>
+                <option>Microsoft 365 Management</option>
+                <option>Azure Cloud Solutions</option>
+                <option>Active Directory & Identity</option>
+                <option>IT Support & Helpdesk</option>
+                <option>Cybersecurity & Endpoint Protection</option>
+                <option>Network Setup & Management</option>
+                <option>General Enquiry</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="fmsg">Your Message *</label>
+            <textarea id="fmsg" name="message" placeholder="Tell us a bit about your business and what you're looking for…" required></textarea>
+          </div>
+          <button type="submit" class="form-btn">
+            <i class="fas fa-paper-plane"></i>
+            Send Message
+          </button>
+        </form>
+
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-circle-check"></i>
+          <p>Thank you! Your message has been received.<br>We'll be in touch shortly.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="footer-logo-icon"><i class="fas fa-network-wired"></i></div>
+          TechBridge<span style="color:var(--orange)">IT</span> Solutions
+        </div>
+        <p class="footer-brand-desc">
+          Kampala's trusted Managed IT Service Provider — delivering reliable, affordable, and expert technology solutions to small and medium businesses across Uganda.
+        </p>
+        <div style="font-size:.8rem; color:rgba(255,255,255,.35);">
+          <i class="fas fa-shield-halved" style="color:var(--orange);margin-right:6px"></i>
+          Microsoft Certified Partner &nbsp;|&nbsp;
+          <i class="fas fa-lock" style="color:var(--orange);margin-right:6px"></i>
+          ISO 27001 Aligned
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Services</div>
+        <ul class="footer-links">
+          <li><a href="#services">Microsoft 365</a></li>
+          <li><a href="#services">Azure Cloud</a></li>
+          <li><a href="#services">Active Directory</a></li>
+          <li><a href="#services">IT Helpdesk</a></li>
+          <li><a href="#services">Cybersecurity</a></li>
+          <li><a href="#services">Network Management</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="#why">About Us</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#testimonials">Client Stories</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#">Careers</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+256700000000"><i class="fas fa-phone" style="width:14px;margin-right:6px"></i>+256 700 000 000</a></li>
+          <li><a href="/cdn-cgi/l/email-protection#b9d1dcd5d5d6f9cddcdad1dbcbd0dddedcd0cd97dad697ccde"><i class="fas fa-envelope" style="width:14px;margin-right:6px"></i><span class="__cf_email__" data-cfemail="dfb7bab3b3b09fabbabcb7bdadb6bbb8bab6abf1bcb0f1aab8">[email&#160;protected]</span></a></li>
+          <li><a href="#contact"><i class="fas fa-map-marker-alt" style="width:14px;margin-right:6px"></i>Kira Road, Kamwokya, Kampala</a></li>
+        </ul>
+        <div class="social-links" style="margin-top:20px">
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.08)" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.08)" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://wa.me/256771882669?text=Hello%20TechBridge%20IT!" target="_blank" rel="noopener" class="social-link" style="background:rgba(255,255,255,.08)" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+          <a href="#" class="social-link" style="background:rgba(255,255,255,.08)" aria-label="Twitter"><i class="fab fa-x-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-copy">
+        &copy; 2025 <a href="#">TechBridge IT Solutions Ltd</a>. All rights reserved. | Kampala, Uganda
+      </div>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WhatsApp Floating Button -->
+<div class="wa-float" id="waFloat">
+  <div class="wa-tooltip" id="waTooltip">
+    <strong>👋 Chat with us!</strong>
+    Need IT help? We're on WhatsApp and ready to assist.
+  </div>
+  <a href="https://wa.me/256771882669?text=Hello%20TechBridge%20IT!%20I%20would%20like%20to%20learn%20more%20about%20your%20services." target="_blank" rel="noopener" class="wa-btn" id="waBtn" aria-label="Chat on WhatsApp">
+    <div class="wa-pulse"></div>
+    <i class="fab fa-whatsapp"></i>
+  </a>
+</div>
+
+<!-- Back to top -->
+<button id="back-top" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  /* Navbar scroll behaviour */
+  const navbar = document.getElementById('navbar');
+  const backTop = document.getElementById('back-top');
+
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 60;
+    navbar.classList.toggle('scrolled', scrolled);
+    backTop.classList.toggle('show', window.scrollY > 400);
+  });
+
+  /* Back to top */
+  backTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+  /* Hamburger */
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+
+  /* Close mobile menu on link click */
+  document.querySelectorAll('.mobile-link').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      mobileMenu.classList.remove('open');
+    });
+  });
+
+  /* Smooth scroll for all anchor links */
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        const offset = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--nav-h'));
+        const top = target.getBoundingClientRect().top + window.scrollY - offset;
+        window.scrollTo({ top, behavior:'smooth' });
+      }
+    });
+  });
+
+  /* Scroll-triggered fade-up animations */
+  const fadeElements = document.querySelectorAll('.fade-up');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        // Stagger children of the same parent
+        const siblings = Array.from(entry.target.parentElement.querySelectorAll('.fade-up'));
+        const idx = siblings.indexOf(entry.target);
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, idx * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:0.12, rootMargin:'0px 0px -40px 0px' });
+
+  fadeElements.forEach(el => observer.observe(el));
+
+  /* Contact form – Formspree AJAX to cletuskyle2@gmail.com */
+  const form    = document.getElementById('contactForm');
+  const success = document.getElementById('formSuccess');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const name  = form.querySelector('#fname').value.trim();
+    const email = form.querySelector('#femail').value.trim();
+    const msg   = form.querySelector('#fmsg').value.trim();
+
+    // Basic validation
+    let valid = true;
+    [['#fname', name], ['#femail', email], ['#fmsg', msg]].forEach(([sel, val]) => {
+      const el = form.querySelector(sel);
+      if (!val) { el.style.borderColor = '#EF4444'; if (valid) el.focus(); valid = false; }
+      else        el.style.borderColor = '';
+    });
+    if (!valid) return;
+
+    const btn = form.querySelector('.form-btn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending…';
+    btn.disabled = true;
+
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Accept': 'application/json' },
+        body: new FormData(form)
+      });
+
+      if (res.ok) {
+        form.style.display = 'none';
+        success.classList.add('show');
+      } else {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+        btn.disabled = false;
+        alert('There was a problem sending your message. Please try again or reach us on WhatsApp.');
+      }
+    } catch {
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send Message';
+      btn.disabled = false;
+      alert('Network error. Please check your connection or reach us on WhatsApp.');
+    }
+  });
+
+  // Clear red borders on input
+  form.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', () => { el.style.borderColor = ''; });
+  });
+
+  /* WhatsApp floating bubble */
+  const waTooltip = document.getElementById('waTooltip');
+  const waFloat   = document.getElementById('waFloat');
+  const waBtn     = document.getElementById('waBtn');
+
+  // Auto-show after 4 s, hide after 7 s
+  setTimeout(() => {
+    waTooltip.classList.add('visible');
+    setTimeout(() => waTooltip.classList.remove('visible'), 7000);
+  }, 4000);
+
+  waBtn.addEventListener('mouseenter', () => waTooltip.classList.add('visible'));
+  waFloat.addEventListener('mouseleave', () => {
+    setTimeout(() => waTooltip.classList.remove('visible'), 1500);
+  });
+
+  /* Navbar active link highlight on scroll */
+  const sections = document.querySelectorAll('section[id]');
+  const navALinks = document.querySelectorAll('.nav-links a');
+
+  const sectionObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        navALinks.forEach(a => {
+          a.classList.remove('active');
+          if (a.getAttribute('href') === '#' + id) a.classList.add('active');
+        });
+      }
+    });
+  }, { threshold:0.4 });
+
+  sections.forEach(s => sectionObserver.observe(s));
+
+</script>
+</body>
+</html>
